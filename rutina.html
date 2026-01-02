@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Rutina 1 Mes – Glúteos</title>
+
+<style>
+body{
+  font-family: Arial, sans-serif;
+  background:#f4f4f4;
+  padding:15px;
+}
+h1,h2,h3{
+  text-align:center;
+}
+.semana{
+  background:#fff;
+  padding:15px;
+  margin-bottom:30px;
+  border-radius:12px;
+}
+.dia{
+  margin-bottom:20px;
+}
+.ejercicio{
+  margin-bottom:12px;
+}
+.serie{
+  display:flex;
+  justify-content:space-between;
+  margin:4px 0;
+}
+button{
+  width:100%;
+  padding:10px;
+  border:none;
+  border-radius:8px;
+  background:#ff6f9f;
+  color:white;
+  font-size:16px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>🍑 Rutina de 1 Mes</h1>
+
+<script>
+function guardar(){
+  document.querySelectorAll("input").forEach(i=>{
+    localStorage.setItem(i.id,i.checked);
+  });
+  alert("Progreso guardado 💪");
+}
+
+window.onload=function(){
+  document.querySelectorAll("input").forEach(i=>{
+    i.checked = localStorage.getItem(i.id)==="true";
+  });
+}
+</script>
+
+<!-- SEMANAS -->
+<script>
+for(let s=1;s<=4;s++){
+document.write(`<div class="semana"><h2>Semana ${s}</h2>`);
+
+document.write(`
+<div class="dia">
+<h3>Día 1 – Glúteos y cadera</h3>
+<div class="ejercicio"><b>Hip Thrust 4×15</b>
+${[1,2,3,4].map(n=>`<div class="serie">Serie ${n} <input type="checkbox" id="s${s}d1e1s${n}"></div>`).join("")}
+</div>
+
+<div class="ejercicio"><b>Sentadilla sumo 4×12</b>
+${[1,2,3,4].map(n=>`<div class="serie">Serie ${n} <input type="checkbox" id="s${s}d1e2s${n}"></div>`).join("")}
+</div>
+
+<div class="ejercicio"><b>Abducciones acostada 3×20</b>
+${[1,2,3].map(n=>`<div class="serie">Serie ${n} <input type="checkbox" id="s${s}d1e3s${n}"></div>`).join("")}
+</div>
+
+<div class="ejercicio"><b>Patada de glúteo 3×15</b>
+${[1,2,3].map(n=>`<div class="serie">Serie ${n} <input type="checkbox" id="s${s}d1e4s${n}"></div>`).join("")}
+</div>
+
+<div class="ejercicio"><b>Puente con pulsos 3×25</b>
+${[1,2,3].map(n=>`<div class="serie">Serie ${n} <input type="checkbox" id="s${s}d1e5s${n}"></div>`).join("")}
+</div>
+</div>
+`);
+
+document.write(`
+<div class="dia">
+<h3>Día 2 – Pierna completa</h3>
+<div class="ejercicio"><b>Desplantes 4×12</b>
+${[1,2,3,4].map(n=>`<div class="serie">Serie ${n} <input type="checkbox" id="s${s}d2e1s${n}"></div>`).join("")}
+</div>
+
+<div class="ejercicio"><b>Peso muerto rumano 4×12</b>
+${[1,2,3,4].map(n=>`<div class="serie">Serie ${n} <input type="checkbox" id="s${s}d2e2s${n}"></div>`).join("")}
+</div>
+
+<div class="ejercicio"><b>Sentadilla búlgara 3×10</b>
+${[1,2,3].map(n=>`<div class="serie">Serie ${n} <input type="checkbox" id="s${s}d2e3s${n}"></div>`).join("")}
+</div>
+
+<div class="ejercicio"><b>Step up 3×12</b>
+${[1,2,3].map(n=>`<div class="serie">Serie ${n} <input type="checkbox" id="s${s}d2e4s${n}"></div>`).join("")}
+</div>
+</div>
+`);
+
+document.write(`
+<div class="dia">
+<h3>Día 3 – Abdomen y cintura</h3>
+<div class="ejercicio"><b>Elevaciones de piernas 4×15</b>
+${[1,2,3,4].map(n=>`<div class="serie">Serie ${n} <input type="checkbox" id="s${s}d3e1s${n}"></div>`).join("")}
+</div>
+
+<div class="ejercicio"><b>Crunch con peso 3×20</b>
+${[1,2,3].map(n=>`<div class="serie">Serie ${n} <input type="checkbox" id="s${s}d3e2s${n}"></div>`).join("")}
+</div>
+
+<div class="ejercicio"><b>Plancha 3 series</b>
+${[1,2,3].map(n=>`<div class="serie">Serie ${n} <input type="checkbox" id="s${s}d3e3s${n}"></div>`).join("")}
+</div>
+
+<div class="ejercicio"><b>Vacío abdominal 3 series</b>
+${[1,2,3].map(n=>`<div class="serie">Serie ${n} <input type="checkbox" id="s${s}d3e4s${n}"></div>`).join("")}
+</div>
+</div>
+`);
+
+document.write(`
+<div class="dia">
+<h3>Día 4 – Glúteo cadera</h3>
+<div class="ejercicio"><b>Hip Thrust unilateral 3×12</b>
+${[1,2,3].map(n=>`<div class="serie">Serie ${n} <input type="checkbox" id="s${s}d4e1s${n}"></div>`).join("")}
+</div>
+
+<div class="ejercicio"><b>Frog pumps 4×30</b>
+${[1,2,3,4].map(n=>`<div class="serie">Serie ${n} <input type="checkbox" id="s${s}d4e2s${n}"></div>`).join("")}
+</div>
+
+<div class="ejercicio"><b>Abducción de pie 3×20</b>
+${[1,2,3].map(n=>`<div class="serie">Serie ${n} <input type="checkbox" id="s${s}d4e3s${n}"></div>`).join("")}
+</div>
+
+<div class="ejercicio"><b>Puente elevado 3×20</b>
+${[1,2,3].map(n=>`<div class="serie">Serie ${n} <input type="checkbox" id="s${s}d4e4s${n}"></div>`).join("")}
+</div>
+</div>
+`);
+
+document.write(`<button onclick="guardar()">Guardar semana ${s}</button></div>`);
+}
+</script>
+
+</body>
+</html>
